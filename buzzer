@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUZZERS - Ultimate Game Show & Classroom System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Outfit:wght@400;600;800;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           1. CSS CUSTOM PROPERTIES & THEME ENGINE (20 FULLY FUNCTIONAL THEMES)
+           ========================================================================== */
+        :root {
+            --bg-gradient: radial-gradient(circle at center, #1b113a 0%, #080413 100%);
+            --panel-bg: rgba(255, 255, 255, 0.07);
+            --panel-border: rgba(255, 255, 255, 0.18);
+            --text-primary: #ffffff;
+            --text-accent: #00f0ff;
+            --font-main: 'Outfit', sans-serif;
+            --font-display: 'Fredoka One', cursive;
+            
+            --buzzer-red: radial-gradient(circle at 35% 35%, #ff5252, #c62828 65%, #8e0000 100%);
+            --buzzer-ring: #ff5252;
+            --buzzer-glow: rgba(255, 82, 82, 0.6);
+            --buzzer-housing: linear-gradient(180deg, #37474f 0%, #212121 100%);
+            
+            --win-color: #00e676;
+            --win-glow: rgba(0, 230, 118, 0.8);
+            --card-radius: 20px;
+            --bounce-speed: 1.8s;
+        }
+
+        /* 20 Theme Definitions */
+        body[data-theme="neon-arcade"] {
+            --bg-gradient: radial-gradient(circle at center, #18002e 0%, #050010 100%);
+            --panel-bg: rgba(0, 240, 255, 0.08);
+            --panel-border: #00f0ff;
+            --text-accent: #ff007f;
+            --buzzer-ring: #ff007f;
+        }
+        body[data-theme="classic-game-show"] {
+            --bg-gradient: linear-gradient(135deg, #0d1b2a 0%, #1b263b 50%, #415a77 100%);
+            --panel-bg: rgba(224, 169, 109, 0.12);
+            --panel-border: #e0a96d;
+            --text-accent: #f4d06f;
+            --buzzer-ring: #f4d06f;
+        }
+        body[data-theme="cyberpunk"] {
+            --bg-gradient: linear-gradient(45deg, #000000, #120024);
+            --panel-bg: rgba(255, 238, 0, 0.1);
+            --panel-border: #ffee00;
+            --text-accent: #00ffcc;
+            --buzzer-ring: #00ffcc;
+        }
+        body[data-theme="galaxy"] {
+            --bg-gradient: radial-gradient(circle, #20002c 0%, #cbb4d4 200%);
+            --panel-bg: rgba(255, 255, 255, 0.1);
+            --panel-border: #b8c6db;
+            --text-accent: #e5c1cd;
+            --buzzer-ring: #e5c1cd;
+        }
+        body[data-theme="space"] {
+            --bg-gradient: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+            --panel-bg: rgba(255, 255, 255, 0.05);
+            --panel-border: #64ffda;
+            --text-accent: #64ffda;
+            --buzzer-ring: #64ffda;
+        }
+        body[data-theme="rainbow"] {
+            --bg-gradient: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%);
+            --panel-bg: rgba(255, 255, 255, 0.3);
+            --panel-border: #ffffff;
+            --text-primary: #1a1a2e;
+            --text-accent: #ff4081;
+            --buzzer-ring: #ff4081;
+        }
+        body[data-theme="candy"] {
+            --bg-gradient: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            --panel-bg: rgba(255, 255, 255, 0.4);
+            --panel-border: #ff6b6b;
+            --text-primary: #4a154b;
+            --text-accent: #ff3366;
+            --buzzer-ring: #ff3366;
+        }
+        body[data-theme="ocean"] {
+            --bg-gradient: linear-gradient(180deg, #09203f 0%, #537895 100%);
+            --panel-bg: rgba(255, 255, 255, 0.1);
+            --panel-border: #80deea;
+            --text-accent: #00bcd4;
+            --buzzer-ring: #00bcd4;
+        }
+        body[data-theme="fire"] {
+            --bg-gradient: radial-gradient(circle, #3a0000 0%, #0f0000 100%);
+            --panel-bg: rgba(255, 87, 34, 0.15);
+            --panel-border: #ff5722;
+            --text-accent: #ff9800;
+            --buzzer-ring: #ff9800;
+        }
+        body[data-theme="ice"] {
+            --bg-gradient: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            --panel-bg: rgba(255, 255, 255, 0.35);
+            --panel-border: #ffffff;
+            --text-primary: #0f172a;
+            --text-accent: #0284c7;
+            --buzzer-ring: #0284c7;
+        }
+        body[data-theme="electric"] {
+            --bg-gradient: radial-gradient(circle, #050515 0%, #000000 100%);
+            --panel-bg: rgba(255, 235, 59, 0.1);
+            --panel-border: #ffeb3b;
+            --text-accent: #00e5ff;
+            --buzzer-ring: #ffeb3b;
+        }
+        body[data-theme="retro-arcade"] {
+            --bg-gradient: #0d0221;
+            --panel-bg: rgba(255, 0, 127, 0.15);
+            --panel-border: #00f0ff;
+            --text-accent: #ff007f;
+            --font-display: 'Press Start 2P', cursive;
+            --buzzer-ring: #00f0ff;
+        }
+        body[data-theme="futuristic"] {
+            --bg-gradient: linear-gradient(135deg, #1f1c2c 0%, #928dab 100%);
+            --panel-bg: rgba(255, 255, 255, 0.15);
+            --panel-border: #ffffff;
+            --text-accent: #a8ff78;
+            --buzzer-ring: #a8ff78;
+        }
+        body[data-theme="jungle"] {
+            --bg-gradient: linear-gradient(135deg, #134e5e 0%, #71b280 100%);
+            --panel-bg: rgba(255, 255, 255, 0.15);
+            --panel-border: #a8e063;
+            --text-accent: #facc15;
+            --buzzer-ring: #facc15;
+        }
+        body[data-theme="cosmic-purple"] {
+            --bg-gradient: radial-gradient(circle, #41006f 0%, #110022 100%);
+            --panel-bg: rgba(224, 64, 251, 0.15);
+            --panel-border: #e040fb;
+            --text-accent: #00e5ff;
+            --buzzer-ring: #e040fb;
+        }
+        body[data-theme="golden-royale"] {
+            --bg-gradient: linear-gradient(135deg, #141414 0%, #2a2a2a 100%);
+            --panel-bg: rgba(212, 175, 55, 0.15);
+            --panel-border: #d4af37;
+            --text-accent: #f3e5ab;
+            --buzzer-ring: #d4af37;
+        }
+        body[data-theme="dark-neon"] {
+            --bg-gradient: #050505;
+            --panel-bg: rgba(57, 255, 20, 0.08);
+            --panel-border: #39ff14;
+            --text-accent: #39ff14;
+            --buzzer-ring: #39ff14;
+        }
+        body[data-theme="cartoon-classroom"] {
+            --bg-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --panel-bg: rgba(255, 255, 255, 0.3);
+            --panel-border: #ffffff;
+            --text-primary: #1e293b;
+            --text-accent: #ff4757;
+            --buzzer-ring: #ffa502;
+        }
+        body[data-theme="festival"] {
+            --bg-gradient: linear-gradient(45deg, #ff0844 0%, #ffb199 100%);
+            --panel-bg: rgba(255, 255, 255, 0.25);
+            --panel-border: #ffffff;
+            --text-primary: #2d0015;
+            --text-accent: #fff200;
+            --buzzer-ring: #fff200;
+        }
+        body[data-theme="ultimate-quiz-show"] {
+            --bg-gradient: radial-gradient(circle at center, #1e003a 0%, #0a0015 100%);
+            --panel-bg: rgba(255, 215, 0, 0.15);
+            --panel-border: #ffd700;
+            --text-accent: #00ffff;
+            --buzzer-ring: #ffd700;
+        }
+
+        /* ==========================================================================
+           2. GLOBAL RESETS & GENERAL STYLES
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: var(--font-main);
+            background: var(--bg-gradient);
+            color: var(--text-primary);
+            transition: background 0.5s ease;
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            transform: scale(0.96);
+        }
+
+        .screen.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1);
+        }
+
+        /* Glassmorphic Panel Helper */
+        .glass-panel {
+            background: var(--panel-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 2px solid var(--panel-border);
+            border-radius: var(--card-radius);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        /* Generic Interactive Buttons */
+        .btn-action {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            color: #fff;
+            background: linear-gradient(135deg, #00f0ff 0%, #7000ff 100%);
+            box-shadow: 0 4px 15px rgba(0, 240, 255, 0.4);
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-transform: uppercase;
+        }
+
+        .btn-action:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 240, 255, 0.7);
+        }
+
+        .btn-action:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        /* ==========================================================================
+           3. HOME SCREEN
+           ========================================================================== */
+        #screen-home {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .home-title-container {
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .home-title {
+            font-family: var(--font-display);
+            font-size: clamp(4rem, 12vw, 9rem);
+            letter-spacing: 6px;
+            background: linear-gradient(180deg, #ffffff 0%, var(--text-accent) 50%, #7000ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            animation: pulseTitle 3s infinite alternate;
+        }
+
+        @keyframes pulseTitle {
+            0% { transform: scale(1); filter: drop-shadow(0 0 15px rgba(0,240,255,0.4)); }
+            100% { transform: scale(1.03); filter: drop-shadow(0 0 35px rgba(255,0,127,0.8)); }
+        }
+
+        .home-subtitle {
+            font-size: 1.4rem;
+            letter-spacing: 3px;
+            opacity: 0.9;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            color: var(--text-accent);
+        }
+
+        /* ==========================================================================
+           4. SETUP SCREEN
+           ========================================================================== */
+        #screen-setup {
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+        }
+
+        .setup-card {
+            width: 100%;
+            max-width: 750px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .setup-header {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            text-align: center;
+            color: var(--text-accent);
+        }
+
+        .setup-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .setup-label {
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .number-selector {
+            display: flex;
+            gap: 12px;
+            justify-content: space-between;
+        }
+
+        .num-btn {
+            flex: 1;
+            height: 60px;
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            border-radius: 12px;
+            border: 2px solid var(--panel-border);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .num-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .num-btn.selected {
+            background: var(--text-accent);
+            color: #000;
+            border-color: #fff;
+            box-shadow: 0 0 20px var(--text-accent);
+        }
+
+        .setup-actions {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        /* ==========================================================================
+           5. BUZZER BOARD (MAIN FEATURE)
+           ========================================================================== */
+        #screen-game {
+            display: flex;
+            flex-direction: row;
+            padding: 15px;
+            gap: 15px;
+            box-sizing: border-box;
+        }
+
+        /* Side Controls (Left Dock) */
+        .side-dock {
+            width: 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 15px 5px;
+            z-index: 20;
+        }
+
+        .dock-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: 2px solid var(--panel-border);
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 1.4rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .dock-btn:hover {
+            background: var(--text-accent);
+            color: #000;
+            transform: scale(1.1);
+            box-shadow: 0 0 15px var(--text-accent);
+        }
+
+        /* Main Game Layout */
+        .game-main-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            height: 100%;
+        }
+
+        .buzzer-board-grid {
+            flex: 1;
+            display: flex;
+            gap: 15px;
+            width: 100%;
+            height: calc(100% - 75px);
+        }
+
+        /* Individual Group Section Columns */
+        .group-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 15px 10px;
+            position: relative;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid var(--panel-border);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        /* Fixed Group Label Header */
+        .group-header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            width: 100%;
+            text-align: center;
+            padding: 10px 5px;
+            font-family: var(--font-display);
+            font-size: clamp(1.2rem, 2.5vw, 2.2rem);
+            letter-spacing: 2px;
+            color: #fff;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 12px;
+            border: 1px solid var(--panel-border);
+            backdrop-filter: blur(8px);
+            margin-bottom: 20px;
+            flex-shrink: 0;
+        }
+
+        /* Bouncing Interactive Unit (Buzzer + Placement move together) */
+        .buzzer-unit-container {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            animation: verticalBounce var(--bounce-speed) infinite ease-in-out;
+        }
+
+        /* High-Noticeable Vertical Bounce Keyframes */
+        @keyframes verticalBounce {
+            0%, 100% { transform: translateY(-28px); }
+            50% { transform: translateY(28px); }
+        }
+
+        /* Realistic 3D Game Show Physical Buzzer */
+        .buzzer-housing {
+            position: relative;
+            width: clamp(120px, 15vw, 220px);
+            height: clamp(120px, 15vw, 220px);
+            border-radius: 50%;
+            background: var(--buzzer-housing);
+            padding: 12px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), inset 0 2px 5px rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .buzzer-led-ring {
+            position: absolute;
+            top: -4px; left: -4px; right: -4px; bottom: -4px;
+            border-radius: 50%;
+            border: 4px solid var(--buzzer-ring);
+            box-shadow: 0 0 20px var(--buzzer-ring), inset 0 0 15px var(--buzzer-ring);
+            animation: ringPulse 2s infinite alternate;
+            pointer-events: none;
+        }
+
+        @keyframes ringPulse {
+            0% { opacity: 0.5; filter: drop-shadow(0 0 5px var(--buzzer-ring)); }
+            100% { opacity: 1; filter: drop-shadow(0 0 20px var(--buzzer-ring)); }
+        }
+
+        .buzzer-btn {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: none;
+            background: var(--buzzer-red);
+            box-shadow: 0 12px 0 #5c0000, 0 15px 20px rgba(0, 0, 0, 0.8), inset 0 8px 15px rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            position: relative;
+            outline: none;
+            transition: all 0.08s ease;
+        }
+
+        .buzzer-btn:active, .buzzer-btn.pressed {
+            transform: translateY(10px);
+            box-shadow: 0 2px 0 #5c0000, 0 5px 10px rgba(0, 0, 0, 0.8), inset 0 4px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .buzzer-btn::after {
+            content: '';
+            position: absolute;
+            top: 12%;
+            left: 20%;
+            width: 60%;
+            height: 35%;
+            border-radius: 50%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0) 100%);
+            pointer-events: none;
+        }
+
+        /* Buzzer Placement Badge & Number */
+        .placement-badge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 20px;
+            border-radius: 50px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid var(--panel-border);
+            min-width: 110px;
+            transition: all 0.3s ease;
+        }
+
+        .placement-num {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3vw, 2.8rem);
+            line-height: 1;
+            color: #fff;
+        }
+
+        .placement-label {
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-accent);
+        }
+
+        /* Placement State Styles */
+        .group-column.buzzed-1st {
+            border-color: #00e676;
+            box-shadow: 0 0 30px rgba(0, 230, 118, 0.4);
+        }
+        .group-column.buzzed-1st .placement-badge {
+            background: #00e676;
+            color: #000;
+            border-color: #fff;
+            box-shadow: 0 0 25px #00e676;
+        }
+        .group-column.buzzed-1st .placement-num,
+        .group-column.buzzed-1st .placement-label { color: #000; }
+
+        .group-column.buzzed-2nd { border-color: #ffd700; box-shadow: 0 0 25px rgba(255, 215, 0, 0.4); }
+        .group-column.buzzed-2nd .placement-badge { background: #ffd700; color: #000; border-color: #fff; box-shadow: 0 0 20px #ffd700; }
+        .group-column.buzzed-2nd .placement-num,
+        .group-column.buzzed-2nd .placement-label { color: #000; }
+
+        .group-column.buzzed-3rd { border-color: #00b0ff; box-shadow: 0 0 25px rgba(0, 176, 255, 0.4); }
+        .group-column.buzzed-3rd .placement-badge { background: #00b0ff; color: #000; border-color: #fff; box-shadow: 0 0 20px #00b0ff; }
+        .group-column.buzzed-3rd .placement-num,
+        .group-column.buzzed-3rd .placement-label { color: #000; }
+
+        .group-column.buzzed-other .placement-badge {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .group-column.last-place {
+            border-color: #ff1744;
+        }
+        .group-column.last-place .placement-badge {
+            background: #ff1744;
+            color: #fff;
+        }
+        .group-column.last-place .placement-num,
+        .group-column.last-place .placement-label { color: #fff; }
+
+        /* Bottom Controls Dock */
+        .bottom-dock {
+            height: 60px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 0 20px;
+            z-index: 20;
+        }
+
+        /* ==========================================================================
+           6. SETTINGS MODAL & THEMES SELECTOR
+           ========================================================================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-body {
+            width: 90%;
+            max-width: 800px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 12px;
+        }
+
+        .theme-card {
+            padding: 12px;
+            border-radius: 12px;
+            border: 2px solid var(--panel-border);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .theme-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--text-accent);
+        }
+
+        .theme-card.active {
+            background: var(--text-accent);
+            color: #000;
+            border-color: #fff;
+            box-shadow: 0 0 15px var(--text-accent);
+        }
+
+        .setting-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        select, input[type="range"] {
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--panel-border);
+            color: #fff;
+            font-family: inherit;
+        }
+
+        select option {
+            background: #111;
+            color: #fff;
+        }
+    </style>
+</head>
+<body data-theme="neon-arcade">
+
+    <!-- Interactive Background Canvas for Particles & Confetti -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- ==========================================================================
+       1. HOME SCREEN
+       ========================================================================== -->
+    <div id="screen-home" class="screen active">
+        <div class="home-title-container">
+            <h1 class="home-title">BUZZERS</h1>
+            <p class="home-subtitle">Interactive Game Show System</p>
+        </div>
+        <button id="btn-home-start" class="btn-action" style="font-size: 1.8rem; padding: 18px 48px;">
+            ⚡ ENTER GAME ⚡
+        </button>
+    </div>
+
+    <!-- ==========================================================================
+       2. SETUP SCREEN
+       ========================================================================== -->
+    <div id="screen-setup" class="screen">
+        <div class="setup-card glass-panel">
+            <h2 class="setup-header">GAME SETUP</h2>
+            
+            <div class="setup-group">
+                <label class="setup-label">How Many Groups?</label>
+                <div class="number-selector" id="select-groups">
+                    <button class="num-btn" data-val="1">1</button>
+                    <button class="num-btn" data-val="2">2</button>
+                    <button class="num-btn" data-val="3">3</button>
+                    <button class="num-btn" data-val="4">4</button>
+                    <button class="num-btn" data-val="5">5</button>
+                    <button class="num-btn selected" data-val="6">6</button>
+                </div>
+            </div>
+
+            <div class="setup-group">
+                <label class="setup-label">How Many Teams Can Earn Points?</label>
+                <div class="number-selector" id="select-points">
+                    <button class="num-btn" data-val="1">1</button>
+                    <button class="num-btn" data-val="2">2</button>
+                    <button class="num-btn selected" data-val="3">3</button>
+                    <button class="num-btn" data-val="4">4</button>
+                    <button class="num-btn" data-val="5">5</button>
+                    <button class="num-btn" data-val="6">6</button>
+                </div>
+            </div>
+
+            <div class="setup-actions">
+                <button id="btn-setup-home" class="btn-action" style="background: rgba(255,255,255,0.1);">🏠 Home</button>
+                <button id="btn-setup-fullscreen" class="btn-action" style="background: rgba(255,255,255,0.1);">⛶ Full Screen</button>
+                <button id="btn-setup-start" class="btn-action">🚀 START GAME</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+       3. BUZZER BOARD (MAIN GAME FEATURE)
+       ========================================================================== -->
+    <div id="screen-game" class="screen">
+        <!-- Side Controls Dock -->
+        <div class="side-dock glass-panel">
+            <button class="dock-btn" id="btn-play" title="Play / Resume">▶</button>
+            <button class="dock-btn" id="btn-pause" title="Pause">⏸</button>
+            <button class="dock-btn" id="btn-stop" title="Stop">⏹</button>
+            <button class="dock-btn" id="btn-restart" title="Restart Round">🔄</button>
+            <button class="dock-btn" id="btn-settings" title="Settings & Themes">⚙️</button>
+        </div>
+
+        <!-- Main Workspace -->
+        <div class="game-main-area">
+            <div id="buzzer-grid" class="buzzer-board-grid">
+                <!-- Group columns dynamically rendered via JS -->
+            </div>
+
+            <!-- Bottom Controls Dock -->
+            <div class="bottom-dock glass-panel">
+                <button class="btn-action" id="btn-bottom-groups">👥 Groups Setup</button>
+                <button class="btn-action" id="btn-bottom-home">🏠 Home</button>
+                <button class="btn-action" id="btn-bottom-fullscreen">⛶ Fullscreen</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+       4. SETTINGS MODAL (THEMES & AUDIO PACKS)
+       ========================================================================== -->
+    <div id="modal-settings" class="modal-overlay">
+        <div class="modal-body glass-panel">
+            <h2 class="setup-header">SETTINGS & THEMES</h2>
+
+            <div class="setting-row">
+                <span>Sound Master Mute</span>
+                <button id="btn-toggle-sound" class="btn-action" style="padding: 6px 20px;">🔊 Sound ON</button>
+            </div>
+
+            <div class="setting-row">
+                <span>Sound Pack</span>
+                <select id="sound-pack-select">
+                    <option value="classic">Classic Game Show</option>
+                    <option value="arcade">8-Bit Arcade</option>
+                    <option value="futuristic">Futuristic Sci-Fi</option>
+                    <option value="electronic">Electronic Synthesizer</option>
+                    <option value="cartoon">Cartoon Playful</option>
+                    <option value="celebration">Celebration Brass</option>
+                    <option value="classroom">Classroom Bell</option>
+                </select>
+            </div>
+
+            <div class="setup-group">
+                <label class="setup-label">Select Visual Theme (20 Functional Themes)</label>
+                <div class="theme-grid" id="theme-grid">
+                    <!-- 20 Themes Rendered Here -->
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 15px;">
+                <button id="btn-close-settings" class="btn-action">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+       5. JAVASCRIPT LOGIC ENGINE & NATIVE WEB AUDIO SYNTHESIZER
+       ========================================================================== -->
+    <script>
+        /* --------------------------------------------------------------------------
+           A. STATE MANAGEMENT
+           -------------------------------------------------------------------------- */
+        const state = {
+            totalGroups: 6,
+            pointWinningCutoff: 3,
+            buzzedOrder: [],
+            isPaused: false,
+            isStopped: false,
+            soundEnabled: true,
+            soundPack: 'classic',
+            currentTheme: 'neon-arcade',
+            themes: [
+                'neon-arcade', 'classic-game-show', 'cyberpunk', 'galaxy', 'space',
+                'rainbow', 'candy', 'ocean', 'fire', 'ice',
+                'electric', 'retro-arcade', 'futuristic', 'jungle', 'cosmic-purple',
+                'golden-royale', 'dark-neon', 'cartoon-classroom', 'festival', 'ultimate-quiz-show'
+            ]
+        };
+
+        /* --------------------------------------------------------------------------
+           B. WEB AUDIO SYNTHESIZER (SYNTHESIZED NATIVE AUDIO PACKS)
+           -------------------------------------------------------------------------- */
+        class SoundEngine {
+            constructor() {
+                this.ctx = null;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+            }
+
+            playTone(freq, type = 'sine', duration = 0.2, startVol = 0.3) {
+                if (!state.soundEnabled) return;
+                this.init();
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+                gain.gain.setValueAtTime(startVol, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start();
+                osc.stop(this.ctx.currentTime + duration);
+            }
+
+            playBuzzerSound(isWinner, place) {
+                if (!state.soundEnabled) return;
+                this.init();
+                const pack = state.soundPack;
+
+                if (isWinner) {
+                    // Winner Audio Logic (1st, 2nd, 3rd, etc. inside cutoff)
+                    if (pack === 'arcade') {
+                        this.playTone(523.25, 'square', 0.1, 0.4);
+                        setTimeout(() => this.playTone(659.25, 'square', 0.1, 0.4), 100);
+                        setTimeout(() => this.playTone(783.99, 'square', 0.2, 0.4), 200);
+                    } else if (pack === 'futuristic') {
+                        this.playTone(880, 'sawtooth', 0.15, 0.3);
+                        setTimeout(() => this.playTone(1760, 'sine', 0.3, 0.4), 120);
+                    } else if (pack === 'cartoon') {
+                        this.playTone(300, 'triangle', 0.1, 0.5);
+                        setTimeout(() => this.playTone(600, 'triangle', 0.3, 0.5), 100);
+                    } else {
+                        // Classic & Default Winning Fanfare
+                        this.playTone(440, 'sine', 0.15, 0.4);
+                        setTimeout(() => this.playTone(554.37, 'sine', 0.15, 0.4), 120);
+                        setTimeout(() => this.playTone(659.25, 'sine', 0.4, 0.5), 240);
+                    }
+                } else {
+                    // Non-Winning / Last Place Sound
+                    if (pack === 'arcade') {
+                        this.playTone(150, 'sawtooth', 0.3, 0.4);
+                    } else if (pack === 'futuristic') {
+                        this.playTone(120, 'square', 0.4, 0.4);
+                    } else {
+                        this.playTone(180, 'sawtooth', 0.4, 0.4);
+                        setTimeout(() => this.playTone(130, 'sawtooth', 0.5, 0.4), 200);
+                    }
+                }
+            }
+
+            playClick() {
+                this.playTone(800, 'sine', 0.05, 0.15);
+            }
+
+            playStart() {
+                this.playTone(300, 'triangle', 0.1, 0.3);
+                setTimeout(() => this.playTone(600, 'triangle', 0.2, 0.4), 100);
+            }
+        }
+
+        const audio = new SoundEngine();
+
+        /* --------------------------------------------------------------------------
+           C. UI SCREEN SWITCHING & FULLSCREEN
+           -------------------------------------------------------------------------- */
+        function showScreen(screenId) {
+            audio.playClick();
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => {});
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        /* --------------------------------------------------------------------------
+           D. BUZZER BOARD RENDERING & GAME LOGIC
+           -------------------------------------------------------------------------- */
+        function initBuzzerBoard() {
+            const grid = document.getElementById('buzzer-grid');
+            grid.innerHTML = '';
+            state.buzzedOrder = [];
+
+            for (let i = 1; i <= state.totalGroups; i++) {
+                const col = document.createElement('div');
+                col.className = 'group-column';
+                col.id = `group-col-${i}`;
+
+                col.innerHTML = `
+                    <div class="group-header">GROUP ${i}</div>
+                    <div class="buzzer-unit-container" id="unit-${i}">
+                        <div class="buzzer-housing">
+                            <div class="buzzer-led-ring"></div>
+                            <button class="buzzer-btn" id="btn-buzz-${i}" onclick="handleBuzz(${i})"></button>
+                        </div>
+                        <div class="placement-badge" id="badge-${i}">
+                            <div class="placement-num" id="num-${i}">${i}</div>
+                            <div class="placement-label" id="label-${i}">BUZZER</div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(col);
+            }
+        }
+
+        function handleBuzz(groupNum) {
+            if (state.isPaused || state.isStopped) return;
+            if (state.buzzedOrder.includes(groupNum)) return; // Already buzzed
+
+            state.buzzedOrder.push(groupNum);
+            const placement = state.buzzedOrder.length;
+            const isWinner = placement <= state.pointWinningCutoff;
+            const isLast = placement === state.totalGroups;
+
+            // Trigger Visual Button Press Animation
+            const btn = document.getElementById(`btn-buzz-${groupNum}`);
+            btn.classList.add('pressed');
+            setTimeout(() => btn.classList.remove('pressed'), 200);
+
+            // Update Column Style & Badge Text
+            const col = document.getElementById(`group-col-${groupNum}`);
+            const numEl = document.getElementById(`num-${groupNum}`);
+            const labelEl = document.getElementById(`label-${groupNum}`);
+
+            // Formatting ordinal numbers (1st, 2nd, 3rd...)
+            const suffixes = ["th", "st", "nd", "rd"];
+            const v = placement % 100;
+            const ord = suffixes[(v - 20) % 10] || suffixes[v] || suffixes[0];
+            
+            numEl.textContent = `${placement}${ord}`;
+
+            if (placement === 1) {
+                col.classList.add('buzzed-1st');
+                labelEl.textContent = '1st Place';
+            } else if (placement === 2) {
+                col.classList.add('buzzed-2nd');
+                labelEl.textContent = '2nd Place';
+            } else if (placement === 3) {
+                col.classList.add('buzzed-3rd');
+                labelEl.textContent = '3rd Place';
+            } else {
+                col.classList.add('buzzed-other');
+                labelEl.textContent = 'Buzzed';
+            }
+
+            if (isLast && state.totalGroups > 1) {
+                col.classList.add('last-place');
+                labelEl.textContent = 'LAST TO BUZZ';
+            }
+
+            // Audio & Particle Celebration FX
+            audio.playBuzzerSound(isWinner, placement);
+            if (isWinner) {
+                triggerConfetti();
+            }
+        }
+
+        function resetRound() {
+            audio.playClick();
+            state.buzzedOrder = [];
+            state.isPaused = false;
+            state.isStopped = false;
+
+            for (let i = 1; i <= state.totalGroups; i++) {
+                const col = document.getElementById(`group-col-${i}`);
+                if (col) {
+                    col.className = 'group-column';
+                    document.getElementById(`num-${i}`).textContent = `${i}`;
+                    document.getElementById(`label-${i}`).textContent = 'BUZZER';
+                    document.getElementById(`unit-${i}`).style.animationPlayState = 'running';
+                }
+            }
+        }
+
+        /* --------------------------------------------------------------------------
+           E. SIDE & BOTTOM DOCK CONTROL ACTION HANDLERS
+           -------------------------------------------------------------------------- */
+        document.getElementById('btn-play').addEventListener('click', () => {
+            audio.playClick();
+            state.isPaused = false;
+            state.isStopped = false;
+            document.querySelectorAll('.buzzer-unit-container').forEach(u => u.style.animationPlayState = 'running');
+        });
+
+        document.getElementById('btn-pause').addEventListener('click', () => {
+            audio.playClick();
+            state.isPaused = true;
+            document.querySelectorAll('.buzzer-unit-container').forEach(u => u.style.animationPlayState = 'paused');
+        });
+
+        document.getElementById('btn-stop').addEventListener('click', () => {
+            audio.playClick();
+            state.isStopped = true;
+            document.querySelectorAll('.buzzer-unit-container').forEach(u => u.style.animationPlayState = 'paused');
+        });
+
+        document.getElementById('btn-restart').addEventListener('click', resetRound);
+
+        /* --------------------------------------------------------------------------
+           F. SETUP & SETTINGS CONTROL BINDINGS
+           -------------------------------------------------------------------------- */
+        // Selector Buttons for Setup Screen
+        function setupNumberSelector(containerId, stateKey) {
+            const container = document.getElementById(containerId);
+            container.querySelectorAll('.num-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    audio.playClick();
+                    container.querySelectorAll('.num-btn').forEach(b => b.classList.remove('selected'));
+                    e.target.classList.add('selected');
+                    state[stateKey] = parseInt(e.target.dataset.val);
+                });
+            });
+        }
+
+        setupNumberSelector('select-groups', 'totalGroups');
+        setupNumberSelector('select-points', 'pointWinningCutoff');
+
+        // Navigation Handlers
+        document.getElementById('btn-home-start').addEventListener('click', () => showScreen('screen-setup'));
+        document.getElementById('btn-setup-home').addEventListener('click', () => showScreen('screen-home'));
+        document.getElementById('btn-bottom-home').addEventListener('click', () => showScreen('screen-home'));
+        
+        document.getElementById('btn-bottom-groups').addEventListener('click', () => showScreen('screen-setup'));
+
+        document.getElementById('btn-setup-start').addEventListener('click', () => {
+            audio.playStart();
+            initBuzzerBoard();
+            showScreen('screen-game');
+        });
+
+        document.getElementById('btn-setup-fullscreen').addEventListener('click', toggleFullscreen);
+        document.getElementById('btn-bottom-fullscreen').addEventListener('click', toggleFullscreen);
+
+        // Settings Modal & Themes Rendering
+        const settingsModal = document.getElementById('modal-settings');
+        document.getElementById('btn-settings').addEventListener('click', () => {
+            audio.playClick();
+            settingsModal.classList.add('active');
+        });
+        document.getElementById('btn-close-settings').addEventListener('click', () => {
+            audio.playClick();
+            settingsModal.classList.remove('active');
+        });
+
+        // Sound Toggle & Sound Pack Select
+        const toggleSoundBtn = document.getElementById('btn-toggle-sound');
+        toggleSoundBtn.addEventListener('click', () => {
+            state.soundEnabled = !state.soundEnabled;
+            toggleSoundBtn.textContent = state.soundEnabled ? '🔊 Sound ON' : '🔇 Muted';
+            audio.playClick();
+        });
+
+        document.getElementById('sound-pack-select').addEventListener('change', (e) => {
+            state.soundPack = e.target.value;
+            audio.playClick();
+        });
+
+        // Render 20 Theme Buttons Dynamically
+        const themeGrid = document.getElementById('theme-grid');
+        state.themes.forEach(t => {
+            const card = document.createElement('div');
+            card.className = `theme-card ${t === state.currentTheme ? 'active' : ''}`;
+            card.textContent = t.replace(/-/g, ' ').toUpperCase();
+            card.addEventListener('click', () => {
+                audio.playClick();
+                document.body.setAttribute('data-theme', t);
+                state.currentTheme = t;
+                themeGrid.querySelectorAll('.theme-card').forEach(c => c.classList.remove('active'));
+                card.classList.add('active');
+            });
+            themeGrid.appendChild(card);
+        });
+
+        /* --------------------------------------------------------------------------
+           G. BACKGROUND CANVAS PARTICLES & CONFETTI SYSTEM
+           -------------------------------------------------------------------------- */
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let confetti = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = (Math.random() - 0.5) * 0.8;
+                this.speedY = (Math.random() - 0.5) * 0.8;
+                this.alpha = Math.random() * 0.5 + 0.2;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+            }
+            draw() {
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.alpha})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 50; i++) particles.push(new Particle());
+
+        function triggerConfetti() {
+            const colors = ['#00e676', '#ffd700', '#00b0ff', '#ff007f', '#ffffff'];
+            for (let i = 0; i < 80; i++) {
+                confetti.push({
+                    x: canvas.width / 2,
+                    y: canvas.height / 2,
+                    size: Math.random() * 8 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vx: (Math.random() - 0.5) * 15,
+                    vy: (Math.random() - 0.5) * 15 - 5,
+                    alpha: 1
+                });
+            }
+        }
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Background ambient floating particles
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            // Winning Confetti explosion
+            confetti.forEach((c, index) => {
+                c.x += c.vx;
+                c.y += c.vy;
+                c.vy += 0.2; // Gravity
+                c.alpha -= 0.015;
+                ctx.fillStyle = c.color;
+                ctx.globalAlpha = Math.max(0, c.alpha);
+                ctx.fillRect(c.x, c.y, c.size, c.size);
+                if (c.alpha <= 0) confetti.splice(index, 1);
+            });
+            ctx.globalAlpha = 1;
+
+            requestAnimationFrame(animateCanvas);
+        }
+        animateCanvas();
+
+        // Keyboard Shortcut Keys (1-6 for quick desktop buzzing testing)
+        window.addEventListener('keydown', (e) => {
+            const key = parseInt(e.key);
+            if (key >= 1 && key <= state.totalGroups) {
+                const gameScreen = document.getElementById('screen-game');
+                if (gameScreen.classList.contains('active')) {
+                    handleBuzz(key);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
